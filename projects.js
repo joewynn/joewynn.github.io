@@ -126,9 +126,9 @@ window.PROJECTS = [
     ],
     tools: ["XGBoost", "Isolation Forest", "FastAPI", "Redis", "ZenML"],
     evidence: "",
-    links: { repo: "", demo: "", docs: "" }
+    links: { repo: "https://github.com/joewynn/sentryflow-risk-policy-engine", demo: "", docs: "" }
   },
-    {
+  {
     id: "hackme-wlan",
     title: "HackMe, Inc.: wireless LAN investigation",
     short: "HackMe WLAN",
