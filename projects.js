@@ -54,7 +54,7 @@ window.PROJECTS = [
     ],
     tools: ["MITRE ATT&CK", "Attack Flow", "STIX 2.1"],
     evidence: "writeups/formbook-attack-flow",
-    links: { repo: "", demo: "", docs: "" }
+    links: { repo: "https://github.com/joewynn/cyber-defense/blob/main/writeups/formbook-attack-flow/", demo: "", docs: "https://github.com/joewynn/cyber-defense/blob/main/writeups/formbook-attack-flow/README.md" }
   },
   {
     id: "vendor-risk-agent",
@@ -109,7 +109,7 @@ window.PROJECTS = [
     ],
     tools: ["Wireshark", "tshark", "ngrep"],
     evidence: "writeups/ann-rendezvous",
-    links: { repo: "", demo: "", docs: "" }
+    links: { repo: "https://github.com/joewynn/cyber-defense/blob/main/writeups/ann-rendezvous/", demo: "", docs: "https://github.com/joewynn/cyber-defense/blob/main/writeups/ann-rendezvous/README.md" }
   },
   {
     id: "sentryflow",
@@ -126,7 +126,7 @@ window.PROJECTS = [
     ],
     tools: ["XGBoost", "Isolation Forest", "FastAPI", "Redis", "ZenML"],
     evidence: "",
-    links: { repo: "https://github.com/joewynn/sentryflow-risk-policy-engine", demo: "", docs: "" }
+    links: { repo: "https://github.com/joewynn/sentryflow-risk-policy-engine", demo: "", docs: "https://joewynn.github.io/sentryflow-risk-policy-engine/" }
   },
   {
     id: "hackme-wlan",
@@ -143,6 +143,6 @@ window.PROJECTS = [
     ],
     tools: ["tcpdump", "tshark", "Wireshark"],
     evidence: "writeups/hackme-wlan",
-    links: { repo: "", demo: "", docs: "" }
+    links: { repo: "https://github.com/joewynn/cyber-defense/tree/main/writeups/hack-me-wlan-attack", demo: "", docs: "https://github.com/joewynn/cyber-defense/tree/main/writeups/hack-me-wlan-attack/README.md" }
   }
 ];
