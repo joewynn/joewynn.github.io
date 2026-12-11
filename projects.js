@@ -35,10 +35,27 @@ window.SITE = {
   email: "joseph.mwangoka@gmail.com",                    // e.g. "you@example.com"
   evidenceRepo: "https://github.com/joewynn/cyber-defense",
   evidenceLive: false,          // set to true once cyber-defense is public
-  updated: "November 2026"
+  updated: "December 2026"
 };
 
 window.PROJECTS = [
+  {
+    id: "botsv4-cold-room",
+    title: "Cold Room, Warm Night: an unauthorised PLC write, investigated and detected in Splunk",
+    short: "Cold-room PLC write",
+    category: "Detections",
+    status: "complete",
+    featured: true,
+    summary: "On a simulated brewery and cold-storage network (Splunk BOTSv4), an overnight burst of Modbus writes changed 100 PLC registers, the same kind of unauthorised setpoint change that spoiled stock at hundreds of European supermarkets in late 2026. I traced it to an engineering workstation driven through a 151-minute RDP session, then built detections that caught it at impact and about 40 minutes earlier, with zero false alerts.",
+    highlights: [
+      "Tested against four rival explanations, with verdict rules written before the evidence",
+      "MLTK density model trained on a separate normal day flagged the host ~40 min before a Modbus-write rule caught the impact",
+      "Risk roll-up made one page from two signals while the vendor tool logged it as informational; shipped with in-Splunk unit tests"
+    ],
+    tools: ["Splunk", "SPL", "MLTK", "Zeek", "Sysmon", "MITRE ATT&CK for ICS"],
+    evidence: "writeups/botsv4-incident-investigation",
+    links: { repo: "https://github.com/joewynn/cyber-defense/tree/main/writeups/botsv4-incident-investigation", demo: "", docs: "https://github.com/joewynn/cyber-defense/blob/main/writeups/botsv4-incident-investigation/README.md" }
+  },
   {
     id: "formbook-attack-flow",
     title: "FormBook phishing campaign: ATT&CK attack flow",
@@ -79,7 +96,7 @@ window.PROJECTS = [
     short: "SaaSGuard",
     category: "Apps",
     status: "complete",
-    featured: true,
+    featured: false,
     summary: "Raw product and sales events turned into a calibrated 90-day churn probability, a composite risk tier, SHAP explanations, and a guarded AI brief, all deployed as a live API.",
     highlights: [
       "Calibrated XGBoost with an out-of-time validation split",
