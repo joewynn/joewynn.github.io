@@ -41,18 +41,18 @@ window.SITE = {
 window.PROJECTS = [
   {
     id: "botsv4-cold-room",
-    title: "Cold Room, Warm Night: an unauthorised PLC write, investigated and detected in Splunk",
-    short: "Cold-room PLC write",
+    title: "Cold Room, Warm Night: machine learning that flagged an OT attack before it hit the PLC",
+    short: "ML on a cold-room PLC attack",
     category: "Detections",
     status: "complete",
     featured: true,
-    summary: "On a simulated brewery and cold-storage network (Splunk BOTSv4), an overnight burst of Modbus writes changed 100 PLC registers, the same kind of unauthorised setpoint change that spoiled stock at hundreds of European supermarkets in late 2026. I traced it to an engineering workstation driven through a 151-minute RDP session, then built detections that caught it at impact and about 40 minutes earlier, with zero false alerts.",
+    summary: "An overnight burst of Modbus writes changed 100 PLC registers on a simulated brewery and cold-storage network (Splunk BOTSv4), the kind of setpoint tampering that spoiled stock at hundreds of European supermarkets in late 2026. An MLTK density model trained on a separate normal day flagged the attacker-controlled workstation about 40 minutes before the first write, where a 3σ baseline saw nothing and the classic Modbus-write rule could only fire at impact.",
     highlights: [
-      "Tested against four rival explanations, with verdict rules written before the evidence",
-      "MLTK density model trained on a separate normal day flagged the host ~40 min before a Modbus-write rule caught the impact",
-      "Risk roll-up made one page from two signals while the vendor tool logged it as informational; shipped with in-Splunk unit tests"
+      "ML learned the shape of normal traffic: caught the precursor where a mean + 3σ baseline on the same features was blind",
+      "ML adds risk, a rule confirms: one page from two signals with zero false alerts, while the vendor monitor logged it as informational",
+      "Investigated against four rival explanations; ships with an analyst playbook and in-Splunk unit tests"
     ],
-    tools: ["Splunk", "SPL", "MLTK", "Zeek", "Sysmon", "MITRE ATT&CK for ICS"],
+    tools: ["Splunk", "SPL", "MLTK", "Machine learning", "Zeek", "Sysmon", "MITRE ATT&CK for ICS"],
     evidence: "writeups/botsv4-incident-investigation",
     links: { repo: "https://github.com/joewynn/cyber-defense/tree/main/writeups/botsv4-incident-investigation", demo: "", docs: "https://github.com/joewynn/cyber-defense/blob/main/writeups/botsv4-incident-investigation/README.md" }
   },
