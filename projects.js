@@ -57,6 +57,23 @@ window.PROJECTS = [
     links: { repo: "https://github.com/joewynn/cyber-defense/tree/main/writeups/botsv4-incident-investigation", demo: "", docs: "https://github.com/joewynn/cyber-defense/blob/main/writeups/botsv4-incident-investigation/README.md" }
   },
   {
+    id: "encoded-powershell-es-soar",
+    title: "Encoded PowerShell on a privileged workstation: from hypothesis to automated containment",
+    short: "Encoded PowerShell to SOAR",
+    category: "SOAR",
+    status: "complete",
+    featured: false,
+    summary: "A hidden, encoded PowerShell launcher on a privileged user's laptop, worked in Splunk Enterprise Security 8.7 and SOAR from first finding to a blocked payload. I tested it against benign explanations, followed it from a decoded launcher to a network-scanning binary and an account signing in from four countries, then automated the routine steps while keeping the block behind a human decision.",
+    highlights: [
+      "Found the starting rule only matched one known hash; redesigned it to score behaviour, with unit tests in Splunk",
+      "Response plan took the case from first task to a blocked payload hash in about 6 minutes (lab)",
+      "Automated run: 4 enrichment playbooks in 36 s, VirusTotal 37/69, then my playbook paused for analyst approval"
+    ],
+    tools: ["Splunk Enterprise Security", "Splunk SOAR", "SPL", "Sysmon", "VirusTotal", "MITRE ATT&CK"],
+    evidence: "writeups/splunk-es-detection-to-response",
+    links: { repo: "https://github.com/joewynn/cyber-defense/tree/main/writeups/splunk-es-detection-to-response", demo: "", docs: "https://github.com/joewynn/cyber-defense/blob/main/writeups/splunk-es-detection-to-response/README.md" }
+  },
+  {
     id: "formbook-attack-flow",
     title: "FormBook phishing campaign: ATT&CK attack flow",
     short: "FormBook attack flow",
