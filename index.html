@@ -58,6 +58,7 @@ h3{font-size:21px}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px;border:1.5px solid var(--teal)}
 .legend .c i{background:var(--teal)}.legend .p i{border-color:var(--red)}.legend .l i{border-style:dashed}
 .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.card:target{outline:2px solid var(--teal);outline-offset:4px}
 .card{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:10px}
 .card.big h3{font-size:24px}
 .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)}
@@ -107,7 +108,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <div class="wrap">
     <div class="sec-head"><h2 id="board-h">Case board</h2><p id="tally"></p></div>
     <div class="board" id="board"></div>
-    <div class="legend"><span class="c"><i></i>Complete</span><span class="p"><i></i>In progress</span><span class="l"><i></i>Planned</span></div>
   </div>
 </section>
 
@@ -127,15 +127,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 </section>
 
 <section class="band" style="padding-top:0">
-  <div class="wrap split">
-    <div>
-      <div class="sec-head"><h2>Now building</h2></div>
-      <ul class="road" id="road"></ul>
-    </div>
-    <div>
-      <div class="sec-head"><h2>Toolkit</h2><p>Counted from the projects above</p></div>
-      <div class="kit" id="kit"></div>
-    </div>
+  <div class="wrap">
+    <div class="sec-head"><h2>Toolkit</h2><p>Counted from the projects above</p></div>
+    <div class="kit" id="kit"></div>
   </div>
 </section>
 
@@ -146,7 +140,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <script src="projects.js"></script>
 <script>
 {
-  const S = window.SITE || {}, P = window.PROJECTS || [];
+  const S = window.SITE || {};
+  // Only completed work is shown. Work in progress stays private (in-progress.json is git-ignored).
+  const P = (window.PROJECTS || []).filter(p => (p.status || "complete") === "complete");
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const url = v => /^https:\/\/[^\s"'<>]+$/.test(v || "") ? v : "";
   const slug = v => String(v || "").replace(/[^A-Za-z0-9-]/g, "");
@@ -168,7 +164,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
   const cats = [...new Set(P.map(p => p.category).filter(Boolean))];
   const count = s => P.filter(p => p.status === s).length;
-  $("tally").textContent = `${count("complete")} complete · ${count("in-progress")} in progress · ${count("planned")} planned`;
+  $("tally").textContent = `${P.length} completed projects across ${cats.length} disciplines`;
 
   $("board").innerHTML = cats.map(c => {
     const items = P.filter(p => p.category === c);
@@ -178,13 +174,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
   const card = (p, big) => {
     const ln = [];
+    const repoBase = url(S.evidenceRepo) ? S.evidenceRepo.replace(/\/$/, "") : "";
+    const inRepo = h => repoBase && h.startsWith(repoBase);
+    const add = (t, h) => { if (url(h) && (!inRepo(h) || S.evidenceLive)) ln.push([t, h]); };
+    add(inRepo(p.links?.repo || "") ? "Evidence" : "Code", p.links?.repo);
+    add(inRepo(p.links?.docs || "") ? "Write-up" : "Docs", p.links?.docs);
+    add("Live demo", p.links?.demo);
     const ev = evidence(p);
-    if (ev) ln.push(["Write-up & evidence", ev]);
-    if (url(p.links?.repo)) ln.push(["Code", p.links.repo]);
-    if (url(p.links?.demo)) ln.push(["Live demo", p.links.demo]);
-    if (url(p.links?.docs)) ln.push(["Docs", p.links.docs]);
+    if (ev && !ln.some(([, h]) => inRepo(h))) ln.push(["Write-up & evidence", ev]);
     return `<article class="card${big ? " big" : ""}" id="${big ? "" : slug(p.id)}">
-      <div class="meta"><span class="st ${esc(p.status)}">${esc(label[p.status] || p.status)}</span><span>${esc(p.category)}</span></div>
+      <div class="meta"><span class="st complete">${esc(p.category)}</span>${p.dataset ? `<span>Data: ${esc(p.dataset)}</span>` : ""}</div>
       <h3>${esc(p.title)}</h3>
       <p>${esc(p.summary)}</p>
       ${(p.highlights || []).length ? `<ul>${p.highlights.slice(0, 3).map(h => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
@@ -208,8 +207,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   $("board").addEventListener("click", () => { filter = "All"; drawGrid(); });
   drawGrid();
 
-  const next = P.filter(p => p.status !== "complete").sort((a, b) => (order[a.status] ?? 3) - (order[b.status] ?? 3));
-  $("road").innerHTML = next.length ? next.map(p => `<li class="${esc(p.status)}"><b>${esc(p.title)}</b><span>${esc(label[p.status] || p.status)} · ${esc(p.category)}</span></li>`).join("") : `<li><b>Everything listed is complete.</b></li>`;
 
   const tally = {};
   for (const p of P) for (const t of (p.tools || [])) tally[t] = (tally[t] || 0) + 1;
