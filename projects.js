@@ -49,12 +49,12 @@ window.PROJECTS = [
     summary: "An overnight burst of Modbus writes changed 100 PLC registers on a simulated brewery and cold-storage network (Splunk BOTSv4), the kind of setpoint tampering that spoiled stock at hundreds of European supermarkets in late 2026. An MLTK density model trained on a separate normal day flagged the attacker-controlled workstation about 40 minutes before the first write, where a 3σ baseline saw nothing and the classic Modbus-write rule could only fire at impact.",
     highlights: [
       "ML learned the shape of normal traffic: caught the precursor where a mean + 3σ baseline on the same features was blind",
-      "ML adds risk, a rule confirms: one page from two signals with zero false alerts, while the vendor monitor logged it as informational",
-      "Investigated against four rival explanations; ships with an analyst playbook and in-Splunk unit tests"
+      "ML adds risk, a rule confirms: one page from two signals with zero false alerts, while the OT monitor logged it as informational",
+      "Tested against four rival explanations with verdict rules written in advance; deployed as scheduled searches and validated by replaying the incident"
     ],
     tools: ["Splunk", "SPL", "MLTK", "Machine learning", "Zeek", "Sysmon", "MITRE ATT&CK for ICS"],
-    evidence: "writeups/botsv4-incident-investigation",
-    links: { repo: "https://github.com/joewynn/cyber-defense/tree/main/writeups/botsv4-incident-investigation", demo: "", docs: "https://github.com/joewynn/cyber-defense/blob/main/writeups/botsv4-incident-investigation/README.md" }
+    evidence: "writeups/botsv4-incident-investigation/evidence",
+    links: { repo: "https://github.com/joewynn/cyber-defense/tree/main/writeups/botsv4-incident-investigation/evidence", demo: "", docs: "https://github.com/joewynn/cyber-defense/blob/main/writeups/botsv4-incident-investigation/research-post.md" }
   },
   {
     id: "encoded-powershell-es-soar",
@@ -176,7 +176,7 @@ window.PROJECTS = [
       "Facts separated from opinions, with tests for each hypothesis"
     ],
     tools: ["tcpdump", "tshark", "Wireshark"],
-    evidence: "writeups/hackme-wlan",
+    evidence: "writeups/hack-me-wlan-attack",
     links: { repo: "https://github.com/joewynn/cyber-defense/tree/main/writeups/hack-me-wlan-attack", demo: "", docs: "https://github.com/joewynn/cyber-defense/tree/main/writeups/hack-me-wlan-attack/README.md" }
   }
 ];
