@@ -105,7 +105,7 @@ window.PROJECTS = [
     title: "Vendor Risk Agent",
     short: "Vendor risk agent",
     category: "AI & Risk Engineering",
-    keywords: ["Agentic AI", "Vulnerability Intel", "FAIR Quantification", "Third-Party Risk"],
+    keywords: ["LLM Evaluation", "Vulnerability Intel", "FAIR Quantification", "Third-Party Risk"],
     status: "complete",
     featured: false,
     summary: "An agentic third-party risk pipeline that enriches vendor signals against NVD, EPSS, CISA KEV and SEC EDGAR, with a FAIR-aligned engine that estimates expected annual loss.",
@@ -181,7 +181,7 @@ window.PROJECTS = [
 window.GROUPS = ["Threat Hunting & Detection Engineering", "Threat Intel & Research", "DFIR", "AI & Risk Engineering"];
 
 /* Cross-cutting keywords offered in the filter bar after the groups. Card keywords are all clickable. */
-window.FOCUS = ["OT / ICS", "Risk-Based Alerting", "SOAR", "ML Detection", "Agentic AI"];
+window.FOCUS = ["OT / ICS", "Risk-Based Alerting", "SOAR", "ML Detection", "LLM Evaluation"];
 
 /* Curated toolkit: [label, project tool names it counts]. A tool shows only when a
    completed project lists it, so new tools (Sigma, Suricata, garak) appear when that work is done. */
