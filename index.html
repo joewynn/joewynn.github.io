@@ -170,13 +170,16 @@ footer a{color:var(--mute)}
   if (S.name) { $("name").textContent = S.name; document.title = S.name + " Portfolio"; $("foot-name").textContent = S.name; }
   $("headline").textContent = S.headline || "";
   $("intro").textContent = S.intro || "";
+  const cv = /^[A-Za-z0-9._-]+\.pdf$/.test(S.cv || "") ? S.cv : "";
   const fm = [];
   if (S.email) fm.push(`<a href="mailto:${esc(S.email)}">${esc(S.email)}</a>`);
+  if (cv) fm.push(`<a href="${esc(cv)}">CV (PDF)</a>`);
   if (S.updated) fm.push("Last updated " + esc(S.updated));
   $("foot-meta").innerHTML = fm.join(" · ");
 
   const contact = [];
-  if (S.evidenceLive && url(S.evidenceRepo)) contact.push(`<a class="btn solid" href="${esc(S.evidenceRepo)}">Browse the evidence repo</a>`);
+  if (cv) contact.push(`<a class="btn solid" href="${esc(cv)}" type="application/pdf">CV (PDF)</a>`);
+  if (S.evidenceLive && url(S.evidenceRepo)) contact.push(`<a class="btn${cv ? "" : " solid"}" href="${esc(S.evidenceRepo)}">Evidence repo</a>`);
   if (url(S.github)) contact.push(`<a class="btn" href="${esc(S.github)}">GitHub</a>`);
   if (url(S.linkedin)) contact.push(`<a class="btn" href="${esc(S.linkedin)}">LinkedIn</a>`);
   if (S.email) contact.push(`<a class="btn" href="mailto:${esc(S.email)}" title="${esc(S.email)}">Email</a>`);

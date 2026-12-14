@@ -34,6 +34,7 @@ window.SITE = {
   github: "https://github.com/joewynn",
   linkedin: "https://www.linkedin.com/in/joseph-mwangoka",      // e.g. "https://www.linkedin.com/in/your-handle"
   email: "joseph.mwangoka@gmail.com",                    // e.g. "you@example.com"
+  cv: "Joseph-Wynn-Mwangoka-CV.pdf",           // PDF in this repo; replace the file to update it, keep the name
   evidenceRepo: "https://github.com/joewynn/cyber-defense",
   evidenceLive: false,          // set to true once cyber-defense is public
   updated: "December 2026"
