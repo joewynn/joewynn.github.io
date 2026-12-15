@@ -36,7 +36,7 @@ window.SITE = {
   email: "joseph.mwangoka@gmail.com",                    // e.g. "you@example.com"
   cv: "Joseph-Wynn-Mwangoka-CV.pdf",           // PDF in this repo; replace the file to update it, keep the name
   evidenceRepo: "https://github.com/joewynn/cyber-defense",
-  evidenceLive: false,          // set to true once cyber-defense is public
+  evidenceLive: true,           // set to true once cyber-defense is public
   updated: "December 2026"
 };
 
@@ -99,7 +99,7 @@ window.PROJECTS = [
     ],
     tools: ["MITRE ATT&CK", "Attack Flow", "STIX 2.1"],
     evidence: "writeups/formbook-attack-flow",
-    links: { repo: "https://github.com/joewynn/cyber-defense/blob/main/writeups/formbook-attack-flow/", demo: "", docs: "https://github.com/joewynn/cyber-defense/blob/main/writeups/formbook-attack-flow/README.md" }
+    links: { repo: "https://github.com/joewynn/cyber-defense/tree/main/writeups/formbook-attack-flow", demo: "", docs: "https://github.com/joewynn/cyber-defense/blob/main/writeups/formbook-attack-flow/README.md" }
   },
   {
     id: "vendor-risk-agent",
@@ -136,7 +136,7 @@ window.PROJECTS = [
     ],
     tools: ["Wireshark", "tshark", "ngrep"],
     evidence: "writeups/ann-rendezvous",
-    links: { repo: "https://github.com/joewynn/cyber-defense/blob/main/writeups/ann-rendezvous/", demo: "", docs: "https://github.com/joewynn/cyber-defense/blob/main/writeups/ann-rendezvous/README.md" }
+    links: { repo: "https://github.com/joewynn/cyber-defense/tree/main/writeups/ann-rendezvous", demo: "", docs: "https://github.com/joewynn/cyber-defense/blob/main/writeups/ann-rendezvous/README.md" }
   },
   {
     id: "sentryflow",
@@ -174,7 +174,7 @@ window.PROJECTS = [
     ],
     tools: ["tcpdump", "tshark", "Wireshark"],
     evidence: "writeups/hack-me-wlan-attack",
-    links: { repo: "https://github.com/joewynn/cyber-defense/tree/main/writeups/hack-me-wlan-attack", demo: "", docs: "https://github.com/joewynn/cyber-defense/tree/main/writeups/hack-me-wlan-attack/README.md" }
+    links: { repo: "https://github.com/joewynn/cyber-defense/tree/main/writeups/hack-me-wlan-attack", demo: "", docs: "https://github.com/joewynn/cyber-defense/blob/main/writeups/hack-me-wlan-attack/README.md" }
   }
 ];
 
